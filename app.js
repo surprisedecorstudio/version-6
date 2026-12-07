@@ -38,6 +38,18 @@
     { id: "haldi", name: "Haldi & mehndi", icon: "💛", cover: "images/haldi-010.webp" },
     { id: "pooja", name: "Festivals", icon: "🪔", cover: "images/pooja-213.webp" },
   ];
+  /* One page per occasion (laptop menu, event tiles, shared links) */
+  const EVENTS = [
+    { id: "birthday", name: "Birthday", icon: "🎂", cover: "images/birthday-066.webp", line: "Balloons, neon names, kids themes and milestone birthdays", col: "#ff3d8b", dark: "#b3205f" },
+    { id: "anniversary", name: "Anniversary", icon: "💞", cover: "images/anniversary-019.webp", line: "Balloon rings, hearts and couple name boards", col: "#d7263d", dark: "#9c1a2c" },
+    { id: "couples", name: "Proposal & room", icon: "💍", cover: "images/couples-103.webp", line: "Marry-me setups, romantic rooms and bride-to-be nights", col: "#b8336a", dark: "#8a2650" },
+    { id: "baby", name: "Baby shower & naming", icon: "👶", cover: "images/baby-106.webp", line: "Baby shower, welcome home and naming ceremony", col: "#2f8fe0", dark: "#1d5f99" },
+    { id: "haldi", name: "Haldi & mehndi", icon: "💛", cover: "images/haldi-010.webp", line: "Marigold backdrops, umbrellas, seating and swings", col: "#c98a00", dark: "#835a00" },
+    { id: "pooja", name: "Navratri & Ganpati", icon: "🪔", cover: "images/pooja-213.webp", line: "Mata ki chowki, mandap and floral darbar", col: "#e8590c", dark: "#a33c06" },
+    { id: "custom", name: "Office & corporate", icon: "🏢", cover: "images/birthday-126.webp", line: "Your company name and colours, at your office or banquet", col: "#10343b", dark: "#10343b" },
+  ];
+  const isDesk = () => window.matchMedia("(min-width: 1024px)").matches;
+  const pcount = (n) => (n === 1 && lang() === "en" ? "1 package" : T("pkg.count", "{n} packages").replace("{n}", n));
   const catName = (c) => (OCC.find((o) => o.id === c) || OCC[0]).name;
 
   /* ---------- Toast ---------- */
@@ -73,14 +85,15 @@
   function addRecent(s) { recent = [s].concat(recent.filter((x) => x !== s)).slice(0, 6); store.set("sds5-recent", recent); drawRecent(); }
 
   /* ---------- Tabs + routing ---------- */
-  const TABS = ["home", "ideas", "packages", "book"];
+  const TABS = ["home", "event", "ideas", "packages", "book"];
   let current = "";
   function show(tab) {
     if (!TABS.includes(tab)) tab = "home";
     if (tab === current) return;
     TABS.forEach((t) => { $("#tab-" + t).hidden = t !== tab; });
-    $$(".tabbar a").forEach((a) => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
+    $$(".tabbar a, .top-nav a").forEach((a) => { if (a.dataset.tab === tab) a.setAttribute("aria-current", "page"); else a.removeAttribute("aria-current"); });
     document.body.dataset.tab = tab;
+    if (tab !== "event") document.title = "Surprise Decor Studio | Decoration ideas & booking, Ahmedabad";
     current = tab;
     window.scrollTo(0, 0);
     if (tab === "ideas") ensureFeed();
@@ -94,6 +107,8 @@
       return;
     }
     if (!sheet.hidden) hideSheet();
+    $("#occMenuWrap").open = false;
+    if (base === "event") { if (!renderEvent(arg)) { history.replaceState(null, "", "#home"); return route(); } current = ""; }
     show(base);
     if (base === "packages" && arg && PCATS.some((c) => c[0] === arg)) { pcat = arg; syncPkgChips(); drawPackages(); }
     if (base === "ideas" && arg) focusPhoto(arg);
@@ -124,6 +139,54 @@
       <span class="ring"><img src="${thumb(o.cover)}" alt="" width="64" height="64" loading="lazy" /></span>
       <span class="story-name">${esc(o.name)}</span></a></li>`).join("");
   $("#stories").addEventListener("click", (e) => { const a = e.target.closest(".story"); if (a) { feedCat = a.dataset.cat; feedBuilt = false; } });
+  const evMeta = (cat) => { const n = PACKAGES.filter((p) => p.category === cat).length, f = minIn(cat); return `<span class="ev-count">${pcount(n)}</span>` + (f ? ` · ${T("from", "from")} ${rupees(f)}` : ` · ${T("Price on request", "Price on request")}`); };
+  function drawTiles() {
+    $("#occTiles").innerHTML = EVENTS.map((e) => `<li style="--occ: ${e.col}; --occ-dark: ${e.dark}"><a class="occ-tile" href="#event/${e.id}">
+        <img src="${thumb(e.cover)}" alt="" loading="lazy" width="440" height="550" />
+        <span class="occ-info"><span class="occ-name">${e.icon} ${esc(e.name)}</span><span class="occ-line">${esc(e.line)}</span><span class="occ-meta">${evMeta(e.id)}</span></span></a></li>`).join("");
+    $("#occMenu").innerHTML = EVENTS.map((e) => `<li><a href="#event/${e.id}" style="--occ: ${e.col}"><span aria-hidden="true">${e.icon}</span> ${esc(e.name)}</a></li>`).join("");
+    refresh($("#occTiles")); refresh($("#occMenu"));
+  }
+  function renderEvent(cat) {
+    const e = EVENTS.find((x) => x.id === cat);
+    if (!e) return false;
+    const pk = PACKAGES.filter((p) => p.category === cat);
+    const photos = GALLERY.filter((g) => g.cat === cat);
+    const pics = [e.cover].concat(photos.map((g) => g.src).filter((s) => s !== e.cover)).slice(0, 3);
+    const ask = `Hi Surprise Decor Studio! I'm planning a ${e.name} decoration. Please share ideas and prices.`;
+    $("#eventBody").innerHTML = `
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="#home">Home</a> <span aria-hidden="true">/</span> <span aria-current="page">${esc(e.name)}</span></nav>
+      <div class="ev-banner" style="--occ: ${e.col}; --occ-dark: ${e.dark}">
+        <div class="ev-text">
+          <p class="ev-icon" aria-hidden="true">${e.icon}</p>
+          <h1 id="evH">${esc(e.name)}</h1>
+          <p class="ev-line">${esc(e.line)}</p>
+          <p class="ev-meta">${evMeta(cat)}</p>
+          <div class="ev-btns">
+            <button type="button" class="btn btn-ink" id="evToPk">See packages</button>
+            <a class="btn btn-wa" target="_blank" rel="noopener" href="${wa(ask)}">Ask on WhatsApp</a>
+          </div>
+        </div>
+        <div class="ev-pics" aria-hidden="true">${pics.map((s, i) => `<img src="${i ? thumb(s) : s}" alt="" ${i ? 'loading="lazy"' : ""} />`).join("")}</div>
+      </div>
+      <h2 class="ev-h" id="evPk">Packages</h2>
+      <ul class="ev-cards">${pk.map((p) => `<li><a class="ev-card" href="#package/${p.slug}">
+        <span class="ev-card-pic"><img src="${thumb(photoFor(p))}" alt="" loading="lazy" width="440" height="440" />${p.badge ? `<span class="tag">${esc(p.badge)}</span>` : ""}</span>
+        <span class="ev-card-body"><span class="prow-kind">${esc(p.label)}</span><span class="prow-name">${esc(p.name)}</span>
+        <span class="ev-items">${p.items.slice(0, 3).map((i) => `<span>${esc(i)}</span>`).join("")}</span>
+        <span class="prow-price">${priceHTML(p)}</span><span class="ev-view">View &amp; book</span></span></a></li>`).join("")}</ul>
+      ${photos.length ? `<h2 class="ev-h">Real setups by our team</h2>
+      <ul class="ev-photos">${photos.slice(0, 12).map((g) => `<li><a href="#ideas/${photoId(g.src)}"><img src="${thumb(g.src)}" alt="${esc(g.title)}" loading="lazy" width="440" height="550" /></a></li>`).join("")}</ul>
+      ${photos.length > 12 ? `<p class="center"><button type="button" class="btn btn-line" id="evAll">${T("See all {n} photos", "See all {n} photos").replace("{n}", photos.length)}</button></p>` : ""}` : ""}
+      <h2 class="ev-h">Other occasions</h2>
+      <ul class="ev-others">${EVENTS.filter((x) => x.id !== cat).map((x) => `<li style="--occ: ${x.col}"><a href="#event/${x.id}"><span aria-hidden="true">${x.icon}</span> ${esc(x.name)}</a></li>`).join("")}</ul>`;
+    $("#evToPk").addEventListener("click", () => $("#evPk").scrollIntoView({ behavior: "smooth", block: "start" }));
+    const all = $("#evAll"); if (all) all.addEventListener("click", () => { feedCat = cat; feedBuilt = false; go("#ideas"); });
+    refresh($("#eventBody"));
+    document.title = T(e.name, e.name) + " | Surprise Decor Studio Ahmedabad";
+    track("event_view", { cat });
+    return true;
+  }
   const mini = (p) => `<li><a class="mini" href="#package/${p.slug}">
       <img src="${thumb(photoFor(p))}" alt="" loading="lazy" width="440" height="440" />
       <span class="mini-name">${esc(p.name)}</span><span class="mini-price">${p.price ? rupees(p.price) : T("On request", "On request")}</span></a></li>`;
@@ -206,7 +269,9 @@
     const idx = feedItems.indexOf(g);
     while (feedShown <= idx) more();
     const el = $("#photo-" + id);
-    if (el) feed.scrollTop = el.offsetTop;
+    if (!el) return;
+    if (feed.scrollHeight > feed.clientHeight + 4) feed.scrollTop = el.offsetTop; // phone: swipe feed
+    else setTimeout(() => el.scrollIntoView({ block: "center" }), 50); // laptop: photo grid
   }
   feed.addEventListener("scroll", () => { if (feed.scrollTop > 40 && !$("#swipeHint").hidden) { $("#swipeHint").hidden = true; store.set("sds5-hint", true); } }, { passive: true });
   feed.addEventListener("click", (e) => {
@@ -268,6 +333,7 @@
   function showSheet(html, key) {
     if (sheet.hidden) sheetOpener = document.activeElement;
     sheetKey = key;
+    sheet.dataset.kind = key.split(":")[0];
     $("#sheetBody").innerHTML = html;
     refresh($("#sheetBody"));
     sheet.scrollTop = 0;
@@ -492,14 +558,17 @@
   });
   if ("serviceWorker" in navigator && location.protocol === "https:") navigator.serviceWorker.register("sw.js").catch(() => {});
 
+  document.addEventListener("click", (e) => { const m = $("#occMenuWrap"); if (m.open && !m.contains(e.target)) m.open = false; });
+
   /* ---------- Start ---------- */
   document.addEventListener("langchange", () => {
-    buildPkgSelect(); buildDateChips(); drawPackages(); drawSaved(); drawRecent(); drawSummary();
+    buildPkgSelect(); buildDateChips(); drawPackages(); drawSaved(); drawRecent(); drawSummary(); drawTiles();
+    if (current === "event") { const c = (location.hash.split("/")[1] || ""); renderEvent(c); }
     const top = current === "ideas" ? visibleIdea() : null;
     feedBuilt = false; if (current === "ideas") { ensureFeed(); if (top) focusPhoto(top); }
   });
   buildPkgSelect(); buildDateChips(); loadDraft(); syncDateChips(); syncPkgChips();
-  drawPackages(); drawSaved(); drawRecent(); drawSummary();
+  drawPackages(); drawSaved(); drawRecent(); drawSummary(); drawTiles();
   route();
   if (window.I18N) window.I18N.init();
 })();

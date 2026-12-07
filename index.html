@@ -14,53 +14,27 @@
   <meta property="og:title" content="Surprise Decor Studio – ideas & booking" />
   <meta property="og:description" content="Swipe real setups, save looks, book on WhatsApp. Ahmedabad & Gandhinagar." />
   <meta property="og:image" content="https://surprisedecorstudio.github.io/images/og-image.jpg" />
-  <script>
-    /* Phones get this app view; laptops and PCs get the desktop site (copy-2). ?view=desktop|mobile remembers a manual choice. */
-    (function () {
-      try {
-        var q = new URLSearchParams(location.search), v = q.get("view");
-        if (v === "desktop" || v === "mobile") localStorage.setItem("sds-view", v);
-        var pref = localStorage.getItem("sds-view");
-        var phone = matchMedia("(max-width: 767px)").matches || (matchMedia("(pointer: coarse)").matches && Math.min(screen.width, screen.height) < 600);
-        if (pref === "mobile" || (phone && pref !== "desktop")) return;
-        var lang = q.get("lang") || localStorage.getItem("sds-lang") || "en";
-        var h = location.hash, m, page = "", t = "";
-        var occ = { birthday: "birthday/", anniversary: "anniversary/", couples: "proposal-room/", baby: "baby-naming/", haldi: "haldi-mehndi/", pooja: "navratri-ganpati/", custom: "office/" };
-        if ((m = h.match(/^#package\/(.+)/))) t = "#pkg-" + m[1];
-        else if ((m = h.match(/^#ideas\/(.+)/))) t = "#photo-" + m[1];
-        else if (h === "#ideas") t = "#gallery";
-        else if (/^#book/.test(h)) t = "#book";
-        else if ((m = h.match(/^#packages\/(\w+)/))) page = occ[m[1]] || "";
-        else if (h === "#packages") t = "#packages";
-        location.replace("/copy-2/" + (lang === "hi" || lang === "gu" ? lang + "/" : "") + page + t);
-      } catch (e) { /* stay on this view */ }
-    })();
-  </script>
   <link rel="icon" href="favicon.ico" />
   <link rel="manifest" href="manifest.webmanifest" />
   <link rel="apple-touch-icon" href="icons/icon-192.png" />
   <link rel="preload" href="fonts/mukta-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="fonts/mukta-latin-800-normal.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="stylesheet" href="fonts/fonts.css" />
-  <link rel="stylesheet" href="style.css?v=2" />
+  <link rel="stylesheet" href="style.css?v=3" />
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "LocalBusiness", "@id": "https://surprisedecorstudio.github.io/#business", "name": "Surprise Decor Studio", "description": "Birthday, anniversary, proposal, baby shower, romantic room and balloon decoration in Ahmedabad.", "url": "https://surprisedecorstudio.github.io/", "image": "https://surprisedecorstudio.github.io/images/og-image.jpg", "telephone": "+91-6350613846", "email": "surprisedecorstudio@gmail.com", "priceRange": "₹1,499+", "currenciesAccepted": "INR", "address": {"@type": "PostalAddress", "addressLocality": "Ahmedabad", "addressRegion": "Gujarat", "addressCountry": "IN"}, "areaServed": [{"@type": "Place", "name": "Satellite, Ahmedabad"}, {"@type": "Place", "name": "Bopal, Ahmedabad"}, {"@type": "Place", "name": "SG Highway, Ahmedabad"}, {"@type": "Place", "name": "Prahlad Nagar, Ahmedabad"}, {"@type": "Place", "name": "Vastrapur, Ahmedabad"}, {"@type": "Place", "name": "Navrangpura, Ahmedabad"}, {"@type": "Place", "name": "Maninagar, Ahmedabad"}, {"@type": "Place", "name": "Thaltej, Ahmedabad"}, {"@type": "Place", "name": "Chandkheda, Ahmedabad"}, {"@type": "Place", "name": "Gota, Ahmedabad"}, {"@type": "Place", "name": "Gandhinagar, Gujarat"}], "sameAs": ["https://www.instagram.com/surprise_decor_studio_amd/"], "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Decoration packages", "itemListElement": [{"@type": "Offer", "name": "Classic Balloon Birthday Surprise", "itemOffered": {"@type": "Service", "name": "Classic Balloon Birthday Surprise", "description": "Metallic & pastel balloon decor; Happy Birthday foil banner; Shimmer curtain & cake table; Setup at home or room"}, "price": "1499", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1499, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Neon Name Backdrop Decor", "itemOffered": {"@type": "Service", "name": "Neon Name Backdrop Decor", "description": "Balloon garland with chrome balloons; Customised name / age backdrop; Neon 'Happy Birthday' light; Fairy lights & cake table"}, "price": "3499", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3499, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Kids Theme Party Decor", "itemOffered": {"@type": "Service", "name": "Kids Theme Party Decor", "description": "Theme of choice (Boss Baby, Jungle, CoComelon…); Printed theme backdrop & cutouts; Balloon garland & pillars; Name & age board"}, "price": "4999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 4999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "50th / 60th Birthday Royal Decor", "itemOffered": {"@type": "Service", "name": "50th / 60th Birthday Royal Decor", "description": "Black & gold luxury balloons; Big number foil / marquee; 'Happy 50th' custom board; Pillar & cake table decor"}, "price": "3999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Red & Gold Grand Anniversary", "itemOffered": {"@type": "Service", "name": "Red & Gold Grand Anniversary", "description": "Red & gold chrome balloon ring; Happy Anniversary golden script; Heart balloons & fairy lights; Pillars with candles"}, "price": "2499", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2499, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Royal Blue & Gold Heart Anniversary", "itemOffered": {"@type": "Service", "name": "Royal Blue & Gold Heart Anniversary", "description": "Giant heart-shaped balloon frame; Royal blue & golden balloons; Neon 'Happy Anniversary' sign; Custom couple name board"}, "price": "3999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Marry Me Proposal Setup", "itemOffered": {"@type": "Service", "name": "Marry Me Proposal Setup", "description": "'Marry Me' marquee lights; Candle & rose-petal pathway; Red & white heart balloons; Perfect photo spot setup"}, "price": "5999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 5999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Romantic Room / Hotel Surprise", "itemOffered": {"@type": "Service", "name": "Romantic Room / Hotel Surprise", "description": "Red & white heart balloons; Rose petals heart on bed; 'Just Married' / 'I Love You' foils; Hanging ribbons on ceiling"}, "price": "1999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 1999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Bride To Be Night Decor", "itemOffered": {"@type": "Service", "name": "Bride To Be Night Decor", "description": "Black, pink & gold balloon arch; Neon 'Bride To Be' sign; Fairy light curtain; Floral & photo corner"}, "price": "2999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Oh Baby! / He or She Baby Shower", "itemOffered": {"@type": "Service", "name": "Oh Baby! / He or She Baby Shower", "description": "Pastel balloon garland; 'He or She' / 'Oh Baby' backdrop; BABY letter blocks & teddy; Gender-reveal balloon (add-on)"}, "price": "3999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Welcome Home Baby Decor", "itemOffered": {"@type": "Service", "name": "Welcome Home Baby Decor", "description": "Pink / blue / neutral balloons; 'Welcome Baby' foil banner; Fairy lights & teddy; Door & room decoration"}, "price": "2499", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 2499, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Naming Ceremony Decor", "itemOffered": {"@type": "Service", "name": "Naming Ceremony Decor", "description": "Theme backdrop with baby's name; Balloon garland & pillars; Cradle / seating decor; Welcome board"}, "price": "3999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Royal Haldi Ceremony Decor", "itemOffered": {"@type": "Service", "name": "Royal Haldi Ceremony Decor", "description": "Yellow drape & marigold backdrop; Colourful umbrellas & hangings; Haldi urli with flowers; Seating for bride / groom"}, "price": "5999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 5999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Royal Mehndi Ceremony Decor", "itemOffered": {"@type": "Service", "name": "Royal Mehndi Ceremony Decor", "description": "Green leaf 'मेहंदी' backdrop; Kites, tassels & umbrellas; Floor seating with cushions; Fairy lights"}, "price": "5999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 5999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Navratri Mata Ki Chowki Decor", "itemOffered": {"@type": "Service", "name": "Navratri Mata Ki Chowki Decor", "description": "Rose ring / floral backdrop; Red & gold drapes; Diyas, lights & rangoli; Home, office or society"}, "price": "3999", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3999, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Ganpati Sthapana Mandap Decor", "itemOffered": {"@type": "Service", "name": "Ganpati Sthapana Mandap Decor", "description": "Floral mandap / canopy; Pink, orange or purple drapes; Table & platform decor; Fairy lights & diyas"}, "price": "3499", "priceCurrency": "INR", "priceSpecification": {"@type": "PriceSpecification", "minPrice": 3499, "priceCurrency": "INR"}}, {"@type": "Offer", "name": "Office & Corporate Celebration", "itemOffered": {"@type": "Service", "name": "Office & Corporate Celebration", "description": "Balloon & theme decor at your office or banquet; Your company name & colours; Setup and cleanup by our team; Designed within your budget"}}]}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "How early should I book a decoration?", "acceptedAnswer": {"@type": "Answer", "text": "We recommend booking 2–3 days in advance, especially for weekends and festivals. Same-day bookings are often possible — just WhatsApp us to check availability."}}, {"@type": "Question", "name": "Which areas do you cover?", "acceptedAnswer": {"@type": "Answer", "text": "We serve all of Ahmedabad — Satellite, Bopal, SG Highway, Prahlad Nagar, Vastrapur, Navrangpura, Maninagar, Chandkheda, Gota, Thaltej and more — plus Gandhinagar."}}, {"@type": "Question", "name": "Can you decorate a hotel room or restaurant?", "acceptedAnswer": {"@type": "Answer", "text": "Yes! We decorate homes, hotel rooms, cafés, offices and banquet halls. For hotels, please make sure the property allows outside decorators."}}, {"@type": "Question", "name": "How long does the setup take?", "acceptedAnswer": {"@type": "Answer", "text": "Most room and balloon setups take 1–2 hours. Larger theme or proposal setups may take 2–3 hours. We'll share the exact time when you book."}}, {"@type": "Question", "name": "Can I customise colours, theme and name?", "acceptedAnswer": {"@type": "Answer", "text": "Absolutely. Every package can be customised — colours, theme, name/age on the backdrop, neon signs, and add-ons like cake, flowers or photo props."}}, {"@type": "Question", "name": "How do I confirm my booking?", "acceptedAnswer": {"@type": "Answer", "text": "Send your details on WhatsApp or call 6350613846. We'll confirm the design and price, and your date is blocked once the advance is received."}}, {"@type": "Question", "name": "Is setup and cleanup included?", "acceptedAnswer": {"@type": "Answer", "text": "Yes. Our team brings everything, sets it up before your moment and takes care of the cleanup afterwards — you just enjoy the surprise."}}]}</script>
 </head>
 <body>
-  <aside class="desk-side" aria-label="About Surprise Decor Studio">
-    <p class="ds-mark" aria-hidden="true">🎈</p>
-    <p class="ds-name">Surprise Decor Studio</p>
-    <p class="ds-line">Balloon, neon and flower decoration at your home, hotel or venue in Ahmedabad and Gandhinagar.</p>
-    <ul class="ds-contact">
-      <li><a href="tel:+916350613846">+91 63506 13846</a></li>
-      <li><a href="mailto:surprisedecorstudio@gmail.com">surprisedecorstudio@gmail.com</a></li>
-      <li><a href="https://www.instagram.com/surprise_decor_studio_amd/" target="_blank" rel="noopener">@surprise_decor_studio_amd</a></li>
-    </ul>
-  </aside>
-
   <div class="app">
     <header class="top">
       <a class="top-brand" href="#home" aria-label="Surprise Decor Studio, home"><span aria-hidden="true">🎈</span> Surprise Decor</a>
+      <nav class="top-nav" aria-label="Main">
+        <a href="#home" data-tab="home">Home</a>
+        <details class="occ-menu" id="occMenuWrap"><summary>Occasions</summary><ul id="occMenu"></ul></details>
+        <a href="#ideas" data-tab="ideas">Ideas</a>
+        <a href="#packages" data-tab="packages">Packages</a>
+        <a href="#book" data-tab="book">Book</a>
+      </nav>
       <label class="top-lang"><span class="sr-only">Language</span>
         <select id="langSelect" aria-label="Language">
           <option value="en">EN</option>
@@ -69,6 +43,7 @@
         </select>
       </label>
       <button type="button" class="icon-btn" id="installBtn" hidden>Install</button>
+      <a class="btn btn-wa btn-small top-wa" data-wa="general" target="_blank" rel="noopener" href="#">Book on WhatsApp</a>
       <a class="icon-btn call" href="tel:+916350613846" aria-label="Call 6350613846"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></a>
     </header>
 
@@ -81,6 +56,7 @@
           <p class="muted">Tap an occasion to see real setups by our team.</p>
         </div>
         <ul class="stories" id="stories" aria-label="Occasions"></ul>
+        <ul class="occ-tiles" id="occTiles" aria-label="Occasions"></ul>
         <ul class="trust pad" aria-label="Why book with us" tabindex="0">
           <li><b>4,700+</b> follow us on Instagram</li>
           <li><b>Setup + cleanup</b> done by our team</li>
@@ -131,8 +107,13 @@
             <a href="#" data-wa="general" target="_blank" rel="noopener" class="c-tile"><span aria-hidden="true">💬</span>WhatsApp</a>
             <a href="https://www.instagram.com/surprise_decor_studio_amd/" target="_blank" rel="noopener" class="c-tile"><span aria-hidden="true">📷</span>Instagram</a>
           </div>
-          <p class="foot">© <span id="year"></span> Surprise Decor Studio, Ahmedabad. <span id="areaLine"></span><br /><a class="view-switch" href="/copy-2/?view=desktop">💻 Open the desktop site</a></p>
+          <p class="foot">© <span id="year"></span> Surprise Decor Studio, Ahmedabad. <span id="areaLine"></span></p>
         </div>
+      </section>
+
+      <!-- EVENT PAGE (one page per occasion) -->
+      <section class="tab" id="tab-event" aria-labelledby="evH" hidden>
+        <div id="eventBody"></div>
       </section>
 
       <!-- IDEAS FEED -->
@@ -216,10 +197,12 @@
               </div>
               <label>Anything else?<textarea name="notes" rows="3" placeholder="Surprise time, gate or parking details, cake message..."></textarea></label>
             </fieldset>
-            <div class="summary" id="summary" aria-live="polite"></div>
-            <p class="form-error" id="formError" role="alert"></p>
-            <button type="submit" class="btn btn-wa btn-block">Send Booking on WhatsApp</button>
-            <p class="muted small center">Opens WhatsApp with your details filled in — just press send.</p>
+            <div class="book-side">
+              <div class="summary" id="summary" aria-live="polite"></div>
+              <p class="form-error" id="formError" role="alert"></p>
+              <button type="submit" class="btn btn-wa btn-block">Send Booking on WhatsApp</button>
+              <p class="muted small center">Opens WhatsApp with your details filled in — just press send.</p>
+            </div>
           </form>
           <div class="sent" id="sentPanel" hidden tabindex="-1">
             <p class="sent-icon" aria-hidden="true">✓</p>
@@ -251,8 +234,8 @@
   </div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-  <script src="data.js?v=2"></script>
-  <script src="i18n.js?v=2"></script>
-  <script src="app.js?v=2"></script>
+  <script src="data.js?v=3"></script>
+  <script src="i18n.js?v=3"></script>
+  <script src="app.js?v=3"></script>
 </body>
 </html>
